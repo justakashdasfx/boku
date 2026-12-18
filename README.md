@@ -1,10 +1,14 @@
 # Boku
 
-A tiny pixel companion for the browser. Three screens — **Companion**, **Clock**, **Focus** — switched by dragging the tick-mark rail on the side.
+A tiny pixel companion for the browser. Seven screens — **Companion**, **Clock**, **Focus**, **Timer**, **Now playing**, **Deck**, **Weather** — switched by dragging the tick-mark rail, or by swiping up and down on the stage.
 
-- **Companion** — Boku blinks, glances around, hops when tapped, naps when left alone.
-- **Clock** — big tabular time, date, and a seconds bar.
-- **Focus** — 25 minute focus / 5 minute break timer that switches automatically, with a daily session tally.
+- **Companion** — Boku floats, blinks, glances around, hops when tapped, and reacts to sound when listening is on.
+- **Clock** — big tabular time, date, and a seconds bar; drag the rail to change time zone.
+- **Focus** — 25 minute focus / 5 minute break timer with a daily session tally.
+- **Timer** — minute countdown or stopwatch, set from the rail.
+- **Now playing** — current track, transport buttons and volume for Spotify or Music (Mac helper).
+- **Deck** — macro buttons defined in the Mac helper settings.
+- **Weather** — 12 hour temperature and condition forecast from Open-Meteo.
 
 Installable as a PWA (landscape, fullscreen) and works offline. No build step, no dependencies — plain HTML, CSS and JS.
 
@@ -17,6 +21,8 @@ Installable as a PWA (landscape, fullscreen) and works offline. No build step, n
 | `sw.js` | Service worker (offline shell, font caching) |
 | `icon.svg`, `icons/` | App icons (SVG + PNG for iOS/Android) |
 | `vercel.json` | Cache and content-type headers |
+| `boku-mac/` | Optional Electron menu bar helper that serves the app over HTTPS on your Wi-Fi and adds Mac controls |
+| `helper.js`, `settings.html` | Standalone helper server and its settings page |
 
 ## Run locally
 
@@ -26,6 +32,17 @@ Open `index.html`, or serve the folder:
 python3 -m http.server 8080
 ```
 
+## Mac helper
+
+```sh
+cd boku-mac
+npm install
+npm start        # menu bar app, shows a QR code for the phone
+npm run dist     # build a DMG
+```
+
+The helper listens on port 7878 over HTTPS with a self-signed certificate and has no authentication, so treat it as a tool for your own trusted network only.
+
 ## Deploy
 
-Static site. Push to `main` and Vercel deploys it as-is (or run `vercel --prod`).
+Static site. Push to `main` and Vercel deploys it as-is (or run `vercel --prod`). Mac-only screens show a fallback when the helper is not reachable.

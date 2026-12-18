@@ -1,0 +1,15 @@
+{
+  "name": "boku",
+  "version": "1.0.0",
+  "description": "Boku menu bar helper",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --mac dmg" },
+  "dependencies": { "qrcode": "^1.5.4" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "studio.designlayrs.boku",
+    "productName": "Boku",
+    "files": ["main.js","helper.js","index.html","settings.html","manifest.json","icon.svg","assets/**"],
+    "mac": { "category": "public.app-category.utilities", "identity": null, "icon": "build/icon.png", "extendInfo": { "LSUIElement": true, "NSMicrophoneUsageDescription": "Not used" } }
+  }
+}

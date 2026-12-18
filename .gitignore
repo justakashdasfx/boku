@@ -2,3 +2,7 @@
 .DS_Store
 node_modules
 .env*
+boku-mac/dist/
+boku-mac/config.json
+boku-mac/key.pem
+boku-mac/cert.pem

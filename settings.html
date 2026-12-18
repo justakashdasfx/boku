@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Boku settings</title>
+<style>body{margin:0;background:#0C0D12;color:#EDEAF7;font:16px/1.4 system-ui,sans-serif;display:flex;justify-content:center}main{width:min(640px,92vw);padding:48px 0}h1{font-size:28px;margin:0 0 8px}p{color:#8A8DA3;margin:0 0 12px}label{display:block;margin:18px 0 6px;color:#8A8DA3;font-size:14px}input,textarea{width:100%;box-sizing:border-box;background:#12141C;border:1px solid #232635;border-radius:12px;color:inherit;padding:12px 14px;font:inherit}textarea{height:300px;font:13px/1.5 ui-monospace,monospace}.r{display:flex}.r>div{flex:1;margin-right:12px}.c{display:flex;align-items:center;margin-top:18px}.c input{width:auto;margin-right:10px}button{margin-top:24px;background:#FF5B3A;color:#0C0D12;border:0;border-radius:999px;padding:12px 28px;font:inherit;font-weight:700;cursor:pointer}#m{margin-left:14px;color:#8A8DA3}</style>
+<main><h1>Boku settings</h1><p>Changes reach the phone within a minute.</p>
+<div class=r><div><label>Weather latitude</label><input id=lat></div><div><label>Weather longitude</label><input id=lon></div></div>
+<div class=r><div><label>Night mode starts (hour, 0 to 23)</label><input id=n0></div><div><label>Night mode ends (hour)</label><input id=n1></div></div>
+<div class=c><input type=checkbox id=sfx>Ruler sound</div><div class=c><input type=checkbox id=ls>Boku listens through the mic</div>
+<label>Deck pages (JSON). Up to 6 keys per page. Key types: app, shell, osa, keys (value like q|command down)</label><textarea id=pg spellcheck=false></textarea>
+<button id=sv>Save</button><span id=m></span></main>
+<script>
+const $=i=>document.getElementById(i);
+fetch('/config').then(r=>r.json()).then(c=>{$('lat').value=c.lat;$('lon').value=c.lon;$('n0').value=c.night[0];$('n1').value=c.night[1];$('sfx').checked=c.sfx!==false;$('ls').checked=c.listen!==false;$('pg').value=JSON.stringify(c.pages,null,2)});
+$('sv').onclick=()=>{let pages;try{pages=JSON.parse($('pg').value)}catch(e){$('m').textContent='Deck JSON has an error';return}
+fetch('/config',{method:'POST',body:JSON.stringify({lat:+$('lat').value,lon:+$('lon').value,night:[+$('n0').value,+$('n1').value],sfx:$('sfx').checked,listen:$('ls').checked,pages})}).then(()=>$('m').textContent='Saved')};
+</script>
